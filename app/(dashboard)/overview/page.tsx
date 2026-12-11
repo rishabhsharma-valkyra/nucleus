@@ -296,8 +296,8 @@ export default function OverviewPage() {
               ))}
             </div>
             <div className="esc-row">
-              <div><div className="esc-label">Escalation Rate</div><div className="esc-val"><AnimatedNumber value={12.3} decimals={1} />% <span>of cases</span></div></div>
-              <div style={{ textAlign: 'right' }}><div className="esc-label">Doctor Calls</div><div className="esc-val" style={{ color: '#93c5fd' }}><AnimatedNumber value={18} /> <span>this month</span></div></div>
+              <div><div className="esc-label">Escalation Rate</div><div className="esc-val"><AnimatedNumber value={12.3} decimals={1} />% <span className="esc-unit">of cases</span></div></div>
+              <div style={{ textAlign: 'right' }}><div className="esc-label">Doctor Calls</div><div className="esc-val" style={{ color: '#93c5fd' }}><AnimatedNumber value={18} /> <span className="esc-unit">this month</span></div></div>
             </div>
           </div>
         </motion.div>
