@@ -23,6 +23,7 @@ export const ROLE_ASSIGNMENTS: Record<string, Role> = {
   'iris.zhorov@valkyratechnologies.com': 'admin',
   'frank.lyman@valkyratechnologies.com': 'admin',
   'krishna.soni@valkyratechnologies.com': 'admin',
+  'vansh.pandya@valkyratechnologies.com': 'admin',
   'rishabh.sharma@valkyratechnologies.com': 'admin',
   // 'doctor@example.com': 'doctor',
 };
