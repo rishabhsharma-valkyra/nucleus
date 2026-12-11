@@ -7,6 +7,7 @@ import {
 import { useSession } from 'next-auth/react';
 import { fetchSummary, fetchSessions, fetchMySessions, fetchPatient, fetchPatientWounds, fetchPatientPhoto, fetchLiveLocations, checkHealth } from '@/lib/api';
 import { queryKeys } from '@/lib/queryKeys';
+import { fetchCallStats } from '@/lib/calls';
 import { useNucleusStore } from '@/store/useNucleusStore';
 import { Permission, hasPermission } from '@/lib/rbac';
 import { DEV_ROLE_SWITCH_ENABLED, readDevRoleCookie, applyDevOverride } from '@/lib/devRole';
@@ -23,6 +24,17 @@ export function useRole() {
 export function usePermission(permission: Permission) {
   const role = useRole();
   return hasPermission(role, permission);
+}
+
+// Calls this month (doctors and admins only; disabled otherwise)
+export function useCallStats(enabled = true) {
+  return useQuery({
+    queryKey: ['call-stats'] as const,
+    queryFn: fetchCallStats,
+    staleTime: 60_000,
+    refetchInterval: 60_000,
+    enabled,
+  });
 }
 
 export function useSummary(enabled = true) {

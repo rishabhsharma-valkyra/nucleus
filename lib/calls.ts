@@ -77,3 +77,14 @@ export function statusLabel(c: CallInfo): string {
     default: return c.status;
   }
 }
+
+// Calls placed this calendar month (UTC), counted by the hospital API
+export interface CallStats {
+  since: string;
+  total: number;
+  answered: number;
+  missed: number;
+}
+
+export const fetchCallStats = (): Promise<CallStats> =>
+  axios.get('/api/calls/stats').then((r) => r.data);

@@ -1,5 +1,6 @@
 'use client';
-import { useSummary, useAllSessions } from '@/hooks';
+import { useSummary, useAllSessions, useCallStats, usePermission } from '@/hooks';
+import { PERMISSIONS } from '@/lib/rbac';
 import { useNucleusStore } from '@/store/useNucleusStore';
 import { pwatColor, triageClass, formatTime } from '@/lib/utils';
 import { motion, Variants } from 'framer-motion';
@@ -22,6 +23,8 @@ const staggerReveal: Variants = {
 export default function OverviewPage() {
   const { data: summary, isLoading: sumLoading } = useSummary();
   const { data: sessionsData, isLoading: sessLoading } = useAllSessions();
+  const canSeeCalls = usePermission(PERMISSIONS.CALLS_ANSWER);
+  const { data: callStats } = useCallStats(canSeeCalls);
   const setActivePatientId = useNucleusStore((s) => s.setActivePatientId);
 
   const { data: session } = useSession();
@@ -297,7 +300,7 @@ export default function OverviewPage() {
             </div>
             <div className="esc-row">
               <div><div className="esc-label">Escalation Rate</div><div className="esc-val"><AnimatedNumber value={12.3} decimals={1} />% <span className="esc-unit">of cases</span></div></div>
-              <div style={{ textAlign: 'right' }}><div className="esc-label">Doctor Calls</div><div className="esc-val" style={{ color: '#93c5fd' }}><AnimatedNumber value={18} /> <span className="esc-unit">this month</span></div></div>
+              <div style={{ textAlign: 'right' }}><div className="esc-label">Doctor Calls</div><div className="esc-val" style={{ color: '#93c5fd' }}>{callStats ? <AnimatedNumber value={callStats.total} /> : '—'} <span className="esc-unit" title={callStats ? `${callStats.answered} answered · ${callStats.missed} missed` : undefined}>this month</span></div></div>
             </div>
           </div>
         </motion.div>
